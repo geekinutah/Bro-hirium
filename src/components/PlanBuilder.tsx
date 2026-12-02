@@ -49,7 +49,7 @@ export function PlanBuilder() {
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
-          02 — Plans & pricing
+          02 · Plans & pricing
         </p>
         <div className="mt-3 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -57,12 +57,12 @@ export function PlanBuilder() {
               id="plans-heading"
               className="font-display text-4xl leading-[1.05] sm:text-5xl"
             >
-              Three keeps. One honest price.
+              Three plans. Clear pricing.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-parchment/80">
-              Pick Hearth, Warden, or Citadel. Choose Standard at a $100
-              service fee, or Zero-Deductible at $0. Then add the maintenance
-              you actually want. The year and the month update as you go.
+              Choose Hearth, Warden, or Citadel, then pick a $100 Standard
+              service fee or $0 Zero-Deductible. Add any maintenance services
+              you want below and see your monthly and annual totals update live.
             </p>
           </div>
           <FeeToggle fee={fee} onChange={setFee} tone="dark" />
@@ -90,12 +90,12 @@ export function PlanBuilder() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 className="font-display text-3xl text-forest">
-                  Maintenance, if you want it
+                  Optional home maintenance
                 </h3>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
-                  The protection plan covers breakdowns. These are the visits
-                  where someone actually shows up on a calendar, before anything
-                  fails.
+                  Your protection plan handles breakdowns. Add scheduled
+                  maintenance visits below to keep things running before they
+                  wear out.
                 </p>
               </div>
             </div>
@@ -125,14 +125,14 @@ export function PlanBuilder() {
                   </span>
                 </span>
                 <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
-                  {maintenanceClub.detail} Saves {usd(clubSavings.monthly)} a
-                  month against picking them one by one.
+                  {maintenanceClub.detail} Saves {usd(clubSavings.monthly)}/month
+                  compared to adding each service separately.
                 </span>
               </span>
             </label>
 
             <p className="mt-6 text-xs font-semibold tracking-[0.18em] text-gold-deep uppercase">
-              Or build it yourself
+              Or pick individual services
             </p>
             <ul className="mt-3 space-y-2">
               {addons.map((addon) => {
@@ -202,7 +202,7 @@ export function PlanBuilder() {
                 </div>
               ))}
               {totals.lines.length === 1 && (
-                <p className="text-ink-soft">No add-ons yet. The plan still stands.</p>
+                <p className="text-ink-soft">No maintenance add-ons selected.</p>
               )}
             </dl>
 
@@ -216,15 +216,15 @@ export function PlanBuilder() {
                 {usd(totals.monthly)}
               </p>
               <p className="mt-3 text-xs tracking-[0.16em] text-gold uppercase">
-                Annual, paid in full
+                Annual (paid in full)
               </p>
               <p className="font-display text-3xl" data-testid="annual-total">
                 {usd(totals.annual)}
               </p>
               <p className="mt-3 text-sm text-parchment/75">
-                Paying the year up front saves {usd(totals.payInFullSavings)}{" "}
-                against twelve monthly drafts. Service fee stays{" "}
-                {usd(totals.serviceFee)} each visit.
+                Paying annually saves {usd(totals.payInFullSavings)} compared
+                to twelve monthly payments. Your service fee stays{" "}
+                {usd(totals.serviceFee)} per visit.
               </p>
             </div>
 
@@ -236,7 +236,7 @@ export function PlanBuilder() {
               Get Started
             </Button>
             <p className="mt-3 text-center text-xs leading-relaxed text-ink-soft">
-              Nothing is billed on this page. The agreement comes next, in writing.
+              No payment is collected here. You’ll review the written agreement before anything is billed.
             </p>
           </aside>
         </div>
@@ -313,7 +313,7 @@ function TierCard({
           {usd(price.monthly)}
           <span className="font-sans text-base font-medium text-ink-soft"> /mo</span>
         </p>
-        <p className="mt-1 text-sm text-ink-soft">{usd(price.annual)} for the year</p>
+        <p className="mt-1 text-sm text-ink-soft">{usd(price.annual)} per year</p>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">{plan.summary}</p>
         <ul className="mt-4 space-y-2 text-sm leading-snug text-forest">
           {plan.includes.map((item) => (

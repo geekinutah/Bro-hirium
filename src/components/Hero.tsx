@@ -43,9 +43,8 @@ function HeroCopy() {
         </span>
       </h1>
       <p className="mt-4 max-w-lg text-base leading-relaxed text-parchment/85 sm:mt-6 sm:text-lg">
-        Zero-surprise protection, real preventive maintenance, and a
-        five-minute video call with a licensed Utah tech before anyone rolls
-        a truck.
+        Upfront service fees, scheduled home maintenance, and a five-minute
+        video call with a licensed Utah tech before we send a van.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row">
         <Button asChild className={goldButtonClass}>
@@ -60,9 +59,9 @@ function HeroCopy() {
         </Button>
       </div>
       <p className="mt-6 max-w-md text-sm leading-relaxed text-parchment/70">
-        The furnace does not care about the group text. We care that it lights
-        on the first morning under twenty degrees — and that you knew the
-        service fee before winter did.
+        You should know your furnace will fire up on the first morning under
+        twenty degrees, and know the exact service fee long before you need to
+        call.
       </p>
     </div>
   )

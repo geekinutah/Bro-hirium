@@ -11,47 +11,47 @@ const columns = [
 
 const rows = [
   {
-    label: "Claim approval philosophy",
+    label: "How claims work",
     cells: {
       brohirium:
-        "Prevent first. A licensed Utah tech looks on video, then the agreement covers the failure. No mystery committee.",
-      ahs: "Breakdown contract. A contractor diagnoses on site, then the claim is accepted or denied against the policy.",
+        "We start with prevention. When something breaks, a licensed Utah tech checks it on video and your agreement covers the repair without a back-office fight.",
+      ahs: "Breakdown-only contract. A contractor inspects on site, and the claim is approved or denied afterward against policy terms.",
       firstam:
-        "Breakdown contract. Coverage is decided after a service request, against the written plan.",
+        "Breakdown-only contract. Coverage is determined after you file a service request, based on the written plan.",
       choice:
-        "Breakdown contract. Failure first, adjudication second, against the written plan.",
+        "Breakdown-only contract. You file after a failure, and claims are reviewed afterward against the written plan.",
     },
   },
   {
-    label: "Deductible transparency",
+    label: "Service fees",
     cells: {
       brohirium:
-        "Chosen at enrollment. Standard is a $100 service fee. Zero-Deductible is $0. Both prices sit on this page.",
-      ahs: "A per-claim service fee, often $100 or $125, set in the contract rather than a $0 option beside it.",
+        "You pick at signup: $100 per visit on Standard, or $0 on Zero-Deductible. Both rates are published right here.",
+      ahs: "Per-claim service fee, typically $100 or $125, set in the contract with no $0 option alongside it.",
       firstam:
-        "A per-claim service fee, commonly $100 or $125, disclosed in the contract.",
+        "Per-claim service fee, typically $100 or $125, listed in the contract.",
       choice:
-        "A per-claim service fee, commonly around $100, disclosed in the contract.",
+        "Per-claim service fee, typically around $100, listed in the contract.",
     },
   },
   {
     label: "Video triage",
     cells: {
       brohirium:
-        "Included. Five minutes with a licensed Utah tech before a truck rolls. About 30% of issues end on the call.",
-      ahs: "Not a standard step. The usual path is to dispatch a contractor.",
-      firstam: "Not a standard step. The usual path is to dispatch a contractor.",
-      choice: "Not a standard step. The usual path is to dispatch a contractor.",
+        "Included. A five-minute call with a licensed Utah tech before dispatching anyone. About 30% of issues are fixed on the call.",
+      ahs: "Not standard. Most requests go straight to contractor dispatch.",
+      firstam: "Not standard. Most requests go straight to contractor dispatch.",
+      choice: "Not standard. Most requests go straight to contractor dispatch.",
     },
   },
   {
-    label: "Bundled real maintenance",
+    label: "Preventive maintenance",
     cells: {
       brohirium:
-        "Real visits you can add today: filters, touch-ups, windows, carpets, car detailing, and seasonal HVAC.",
-      ahs: "Routine maintenance is a standard exclusion. The plan pays for breakdowns.",
-      firstam: "Routine maintenance is a standard exclusion. The plan pays for breakdowns.",
-      choice: "Routine maintenance is a standard exclusion. The plan pays for breakdowns.",
+        "Optional scheduled visits: furnace filters, touch-ups, windows, carpets, car detailing, and seasonal HVAC checks.",
+      ahs: "Routine maintenance is normally excluded. Plans cover breakdowns only.",
+      firstam: "Routine maintenance is normally excluded. Plans cover breakdowns only.",
+      choice: "Routine maintenance is normally excluded. Plans cover breakdowns only.",
     },
   },
 ]
@@ -61,19 +61,19 @@ export function Comparison() {
     <section className="bg-parchment py-20 sm:py-24" aria-labelledby="compare-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold tracking-[0.22em] text-gold-deep uppercase">
-          01 — The old model
+          01 · How we compare
         </p>
         <h2
           id="compare-heading"
           className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] text-forest sm:text-5xl"
         >
-          The problem with legacy warranties.
+          What traditional home warranties get wrong.
         </h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          American Home Shield, First American, and Choice sell a contract that
-          starts when something dies. Brohirium is built the other way around:
-          publish the fee, maintain the house, and only roll a truck after a
-          licensed tech has already looked.
+          American Home Shield, First American, and Choice wait for something
+          to break before they get involved. Brohirium starts earlier: clear
+          fees up front, regular upkeep on the calendar, and a quick video
+          check with a licensed tech before a van heads over.
         </p>
 
         <div className="mt-10 overflow-x-auto rounded-2xl border border-forest/10 bg-white shadow-[0_20px_50px_-32px_rgba(19,38,28,0.45)]">
@@ -131,11 +131,11 @@ export function Comparison() {
           </table>
         </div>
         <p className="mt-4 max-w-3xl text-xs leading-relaxed text-ink-soft">
-          Legacy columns describe how those national home-warranty contracts
-          generally work in public plan materials: a service fee per claim,
-          coverage after a breakdown, and routine maintenance excluded. They
-          are competitors, not partners. Confirm any other company’s quote
-          with that company.
+          Competitor columns summarize how these national home warranties
+          generally operate based on public plan terms: per-claim service fees,
+          breakdown-only coverage, and excluded routine maintenance. Brohirium
+          is not affiliated with these companies. Verify current pricing and
+          terms directly with each provider.
         </p>
       </div>
     </section>

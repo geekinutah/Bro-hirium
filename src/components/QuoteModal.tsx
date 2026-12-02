@@ -102,12 +102,12 @@ export function QuoteModal() {
           <>
             <DialogHeader>
               <DialogTitle className="pr-8 font-display text-3xl text-forest">
-                {quote.intent === "partner" ? "Request the partner kit" : "Lock in the summer pilot"}
+                {quote.intent === "partner" ? "Request Partner Kit" : "Lock in your summer pilot rate"}
               </DialogTitle>
               <DialogDescription className="text-base leading-relaxed text-ink-soft">
                 {quote.intent === "partner"
-                  ? "The kit uses the plan you built on this page, at the published price, in your client’s name."
-                  : "The tier, service fee, and add-ons below are the ones you just built. Change them here if you want — the page keeps up."}
+                  ? "We’ll send partner details using the plan you configured, priced at our published rates in your client’s name."
+                  : "Your selected tier, service fee, and maintenance add-ons are prefilled below. Feel free to adjust them here and your quote will update automatically."}
               </DialogDescription>
             </DialogHeader>
 
@@ -186,7 +186,7 @@ export function QuoteModal() {
                 >
                   {TIER_IDS.map((id) => (
                     <option key={id} value={id}>
-                      {tiers[id].name} — {tiers[id].epithet}
+                      {tiers[id].name}: {tiers[id].epithet}
                     </option>
                   ))}
                 </select>
@@ -196,7 +196,7 @@ export function QuoteModal() {
 
               <div className="rounded-2xl bg-white px-4 py-4 ring-1 ring-forest/10">
                 <p className="text-xs font-semibold tracking-[0.16em] text-gold-deep uppercase">
-                  On this quote
+                  Quote summary
                 </p>
                 <ul className="mt-2 space-y-1 text-sm text-ink">
                   {quote.totals.lines.map((line) => (
@@ -210,7 +210,7 @@ export function QuoteModal() {
                   {usd(quote.totals.monthly)}
                   <span className="font-sans text-sm font-medium text-ink-soft"> / month</span>
                   <span className="mt-1 block font-sans text-sm font-medium text-ink-soft">
-                    {usd(quote.totals.annual)} for the year · service fee {usd(quote.totals.serviceFee)}
+                    {usd(quote.totals.annual)} per year · {usd(quote.totals.serviceFee)} service fee
                   </span>
                 </p>
                 {selectedAddons.length === 0 && (
@@ -219,19 +219,19 @@ export function QuoteModal() {
               </div>
 
               <div className="grid gap-1.5">
-                <Label htmlFor="quote-note">Anything the house should confess</Label>
+                <Label htmlFor="quote-note">Notes about your home (optional)</Label>
                 <textarea
                   id="quote-note"
                   value={form.note}
                   onChange={(event) => update("note", event.target.value)}
                   rows={3}
                   className="rounded-lg border border-input bg-white px-3 py-2 text-sm text-ink outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                  placeholder="Age of the furnace, a swamp cooler, an ADU over the garage…"
+                  placeholder="Furnace age, swamp cooler, guest unit, or any questions…"
                 />
               </div>
 
               <Button type="submit" className={cn(goldButtonClass, "w-full")} data-testid="quote-submit">
-                {quote.intent === "partner" ? "Request the partner kit" : "Lock In Summer Pilot"}
+                {quote.intent === "partner" ? "Request Partner Kit" : "Lock In Summer Pilot"}
               </Button>
               <p className="text-center text-xs text-ink-soft">
                 <button
@@ -324,11 +324,11 @@ function Confirmation({
           Reference {reference}
         </p>
         <DialogTitle className="font-display text-4xl text-forest">
-          {intent === "partner" ? "The partner kit is queued." : "The pilot quote is ready."}
+          {intent === "partner" ? "Partner kit request saved." : "Your pilot quote is saved."}
         </DialogTitle>
         <DialogDescription className="text-base leading-relaxed text-ink-soft">
-          Saved in this browser. No card was charged and no account was created.
-          This is the plan a coordinator would confirm, in writing, before any billing.
+          Saved locally in your browser. No card was charged and no account was created.
+          A coordinator will confirm these details in writing before any billing begins.
         </DialogDescription>
       </DialogHeader>
       <dl className="mt-5 space-y-2 rounded-2xl bg-forest px-5 py-5 text-parchment">
@@ -354,7 +354,7 @@ function Confirmation({
         </div>
       </dl>
       <Button type="button" className={cn(forestButtonClass, "mt-5 w-full")} onClick={onClose}>
-        Back to the hearth
+        Back to site
       </Button>
     </div>
   )
@@ -362,17 +362,17 @@ function Confirmation({
 
 function validate(form: FormState, intent: "homeowner" | "partner"): FieldErrors {
   const errors: FieldErrors = {}
-  if (form.name.trim().length < 2) errors.name = "Add the name for the agreement."
+  if (form.name.trim().length < 2) errors.name = "Please enter your name."
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-    errors.email = "That email doesn’t look usable."
+    errors.email = "Please enter a valid email address."
   }
   const digits = form.phone.replace(/\D/g, "")
-  if (digits.length < 10) errors.phone = "Use a 10-digit mobile number."
+  if (digits.length < 10) errors.phone = "Please enter a 10-digit mobile number."
   if (!/^84\d{3}$/.test(form.zip.trim())) {
-    errors.zip = "The summer pilot is Utah only — use a ZIP that starts with 84."
+    errors.zip = "The summer pilot is Utah only. Enter a ZIP code starting with 84."
   }
   if (intent === "partner" && form.company.trim().length < 2) {
-    errors.company = "Add the company the kit should be addressed to."
+    errors.company = "Please enter your company name."
   }
   return errors
 }

@@ -5,20 +5,20 @@ const steps = [
   {
     id: "open",
     kicker: "Step 1",
-    title: "Open a five-minute call",
-    body: "Something clunks. You open Brohirium, say what’s wrong in a sentence, and a licensed Utah tech — HVAC, plumbing, or electrical, matched to the symptom — is on video. Not a script desk in another time zone.",
+    title: "Start a five-minute video call",
+    body: "Describe what is acting up in a quick note, and connect on video with a licensed Utah HVAC, plumbing, or electrical tech matched to the issue.",
   },
   {
     id: "look",
     kicker: "Step 2",
-    title: "They look before anyone drives",
-    body: "Breaker, filter, thermostat, condensate line, the click that isn’t a flame. You point the camera. They tell you what you’re seeing. About 30% of pilot issues end here, fixed, with no truck and no service fee.",
+    title: "Diagnose before anyone drives over",
+    body: "Point your phone camera at the breaker panel, filter, thermostat, or furnace while the tech walks you through what to check. About 30% of pilot issues are solved on the call with no dispatch and no service fee.",
   },
   {
     id: "roll",
     kicker: "Step 3",
-    title: "Or the right van rolls",
-    body: "If it needs a part and a pair of hands, the electric van leaves with both. No “we’ll see when we get there,” and no second trip because the first tech brought the wrong trade.",
+    title: "Or send the right van with the right part",
+    body: "If the job needs hands-on work, our tech already knows the exact failure and leaves with the right part on board. That means fewer repeat visits and faster repairs.",
   },
 ] as const
 
@@ -27,25 +27,25 @@ const issues = [
     id: "thermo",
     label: "Thermostat is blank",
     resolved: true,
-    outcome: "Battery out, set to heat, the house is already climbing. Call over. No truck, no service fee.",
+    outcome: "Fresh batteries in, switched back to heat, and the house is already warming up. Problem solved with no visit and no service fee.",
   },
   {
     id: "filter",
     label: "Furnace short-cycles",
     resolved: true,
-    outcome: "The filter is a felt brick. You swap it on camera. A club visit can bring the next four.",
+    outcome: "The air filter is clogged solid. You swap in a clean one on camera, and a maintenance plan can handle the next four.",
   },
   {
     id: "breaker",
     label: "Half the kitchen is dark",
     resolved: true,
-    outcome: "One GFCI, one breaker. You reset both while they watch. Lights hold. That’s the whole repair.",
+    outcome: "A tripped GFCI outlet and one breaker. You reset both while the tech walks you through it, and power is back on.",
   },
   {
     id: "inducer",
     label: "Furnace clicks, no flame",
     resolved: false,
-    outcome: "Inducer motor, confirmed on video. Van 04 leaves Draper with the part already on the shelf.",
+    outcome: "Failed inducer motor, confirmed on video. Van 04 heads out from Draper with the replacement part already loaded.",
   },
 ] as const
 
@@ -61,7 +61,7 @@ export function VideoTriage() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-8">
         <div>
           <p className="text-xs font-semibold tracking-[0.22em] text-gold-deep uppercase">
-            03 — Video triage
+            03 · Video triage
           </p>
           <h2
             id="triage-heading"
@@ -70,8 +70,9 @@ export function VideoTriage() {
             Telehealth for your home.
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Five minutes on video with a licensed Utah tech. About a third of
-            the time, that’s the whole repair — and the truck stays parked.
+            Hop on a five-minute video call with a licensed Utah tech. About a
+            third of the time, we solve the issue right there with no house
+            call needed.
           </p>
 
           <ol className="mt-8 space-y-3">
@@ -142,8 +143,9 @@ export function VideoTriage() {
             </div>
           </div>
           <p className="mt-4 text-center text-sm text-ink-soft">
-            Pick a symptom. Three of these never need a driveway. One does —
-            which is why the van exists. Pilot rate: about 30% resolved on the call.
+            Click a symptom above to preview how triage works. Three can be
+            solved over video, and one needs a tech on site. In our pilot,
+            about 30% of requests wrap up on the call.
           </p>
         </div>
       </div>
@@ -155,21 +157,21 @@ function PhoneOpen() {
   return (
     <div className="mt-4">
       <p className="font-display text-3xl leading-tight">
-        Mara is free for five minutes.
+        Mara is ready for your five-minute call.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-parchment/75">
-        Licensed HVAC tech · Salt Lake County · camera on, truck off.
+        Licensed HVAC tech · Salt Lake County
       </p>
       <div className="mt-5 rounded-2xl bg-parchment px-4 py-4 text-ink">
         <p className="text-xs font-semibold tracking-wide text-gold-deep uppercase">
-          Waiting on you
+          Your note
         </p>
         <p className="mt-1 text-sm">
-          “Furnace is short-cycling. Filter looks… geological.”
+          “Furnace keeps turning on and off every few minutes.”
         </p>
       </div>
       <div className="mt-4 rounded-full bg-gold py-3 text-center text-sm font-semibold text-ink">
-        Join the call
+        Join video call
       </div>
     </div>
   )
@@ -184,9 +186,9 @@ function PhoneDiagnose({
 }) {
   return (
     <div className="mt-4">
-      <p className="font-display text-2xl leading-tight">Point the camera here.</p>
+      <p className="font-display text-2xl leading-tight">Show us what’s going on.</p>
       <p className="mt-2 text-sm text-parchment/75">
-        Choose what’s actually wrong. The call branches.
+        Select a symptom below to see how triage handles it.
       </p>
       <div className="mt-4 grid gap-2">
         {issues.map((item) => (

@@ -48,9 +48,9 @@ export const tiers: Record<TierId, Tier> = {
   hearth: {
     id: "hearth",
     name: "Hearth",
-    epithet: "Essentials, kept honest",
+    epithet: "Core home systems",
     summary:
-      "The systems and kitchen that actually stop a Tuesday. Built for a first Utah home, a condo, or anyone who wants the loud failures covered and the fee printed in advance.",
+      "Covers the main systems and kitchen appliances you rely on every day. A practical fit for condos, starter homes, or anyone who wants straightforward protection with clear pricing.",
     includes: [
       "Furnace, air conditioning, and swamp cooler",
       "Water heater",
@@ -61,7 +61,7 @@ export const tiers: Record<TierId, Tier> = {
       "One seasonal HVAC check",
       "$2,500 per covered item · $8,000 a year",
     ],
-    note: "Washer, dryer, and the garage door live on Warden.",
+    note: "Washer, dryer, and garage door opener are covered starting on Warden.",
     prices: {
       standard: { monthly: 49, annual: 499 },
       zero: { monthly: 64, annual: 649 },
@@ -70,20 +70,20 @@ export const tiers: Record<TierId, Tier> = {
   warden: {
     id: "warden",
     name: "Warden",
-    epithet: "The Wasatch default",
+    epithet: "Full single-family coverage",
     summary:
-      "Everything in Hearth, plus the appliances a real house owns and two seasonal visits before the weather does something dramatic.",
-    badge: "Most chosen on the Front",
+      "Everything in Hearth, plus laundry, garage door coverage, and two seasonal HVAC tune-ups before summer heat and winter freezes hit.",
+    badge: "Most popular",
     includes: [
       "Everything in Hearth",
       "Washer and dryer",
       "Garage door opener",
       "Ductwork, thermostat, ceiling and exhaust fans",
-      "Weekday same-day video windows",
+      "Same-day weekday video triage",
       "Spring AC check and fall furnace check",
       "$5,000 per covered item · $15,000 a year",
     ],
-    note: "The plan most single-family homes on the pilot actually need.",
+    note: "Built for most single-family homes along the Wasatch Front.",
     prices: {
       standard: { monthly: 79, annual: 799 },
       zero: { monthly: 99, annual: 999 },
@@ -92,21 +92,21 @@ export const tiers: Record<TierId, Tier> = {
   citadel: {
     id: "citadel",
     name: "Citadel",
-    epithet: "The whole property",
+    epithet: "Whole-property protection",
     summary:
-      "Warden, plus the roof-leak, the ADU, a quarterly walk-through, and first claim on the electric van. For larger homes and people who want the calendar handled.",
+      "Everything in Warden, plus limited roof-leak repair, ADU coverage, quarterly walk-throughs, and priority scheduling. Built for larger homes and busy owners.",
     includes: [
       "Everything in Warden",
       "Limited roof-leak repair",
       "Sump pump and central vacuum",
-      "Re-key when you enroll",
-      "Guest unit or ADU rider",
+      "Lock re-keying at enrollment",
+      "Guest unit or ADU coverage",
       "Quarterly home walk-through",
       "Priority electric-van scheduling",
       "$8,000 per covered item · $25,000 a year",
       "$500 code-upgrade allowance on a covered repair",
     ],
-    note: "Pools, wells, and septic stay outside the summer pilot.",
+    note: "Pools, wells, and septic systems are excluded during the summer pilot.",
     prices: {
       standard: { monthly: 119, annual: 1199 },
       zero: { monthly: 149, annual: 1499 },
@@ -126,35 +126,35 @@ export const addons: Addon[] = [
   {
     id: "filters",
     name: "Quarterly furnace filters",
-    detail: "Four MERV-11 filters, swapped by a person. Not a mailer.",
+    detail: "Four MERV-11 filters delivered and installed each year by our crew.",
     monthly: 10,
     annual: 100,
   },
   {
     id: "touchups",
     name: "Paint, cabinet & floor touch-ups",
-    detail: "Twice a year. Scuffs, chips, and the corner the dog owns.",
+    detail: "Twice a year for wall scuffs, chipped paint, and minor cabinet or floor wear.",
     monthly: 25,
     annual: 250,
   },
   {
     id: "windows",
     name: "Window washing",
-    detail: "Spring and fall exterior. Tracks wiped, glass you can see the mountains through.",
+    detail: "Spring and fall exterior glass cleaning, with window tracks wiped down.",
     monthly: 20,
     annual: 200,
   },
   {
     id: "carpet",
     name: "Carpet cleaning",
-    detail: "Main living areas, once a year. Ask and we’ll land it before the holidays.",
+    detail: "Once a year for main living areas, scheduled around your calendar.",
     monthly: 15,
     annual: 150,
   },
   {
     id: "detailing",
     name: "Quarterly car detailing",
-    detail: "While we’re already in the driveway. Interior, exterior, the Wasatch dust.",
+    detail: "Interior and exterior detailing right in your driveway while our crew is already there.",
     monthly: 40,
     annual: 400,
   },
@@ -163,7 +163,7 @@ export const addons: Addon[] = [
 export const maintenanceClub = {
   name: "Monthly Maintenance Club",
   detail:
-    "All five visits, one crew, one invoice. Filters, touch-ups, windows, carpets, and the car.",
+    "Bundle all five services under one local crew and one bill: filters, touch-ups, windows, carpets, and car detailing.",
   monthly: 89,
   annual: 890,
 }

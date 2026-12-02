@@ -1,19 +1,19 @@
 const visits = [
   {
-    title: "Filters, on a quarter",
-    body: "MERV-11, sized for the furnace you actually own, swapped in the hallway. The old one leaves with us.",
+    title: "Quarterly filter swaps",
+    body: "We bring the exact MERV-11 size your furnace takes, install it cleanly, and haul the dusty one away.",
   },
   {
-    title: "Touch-ups that stay small",
-    body: "Paint, cabinet edges, the floor scuff by the back door. Twice a year, before it becomes a weekend.",
+    title: "Twice-yearly touch-ups",
+    body: "Paint chips, nicked cabinets, and scuffed trim fixed twice a year before small wear turns into a big project.",
   },
   {
-    title: "Seasonal HVAC, on purpose",
-    body: "Fall furnace check before the first inversion. Spring AC check before the first week of 95. Swamp coolers included — this is Utah.",
+    title: "Seasonal HVAC tune-ups",
+    body: "A fall furnace check before winter cold hits and a spring AC tune-up before 95-degree weather arrives. Swamp coolers are included.",
   },
   {
-    title: "Glass, carpets, the car",
-    body: "Windows in spring and fall. Carpets once a year. The car detailed while the van is already in the driveway.",
+    title: "Windows, carpets, and your car",
+    body: "Exterior windows washed spring and fall, carpets cleaned once a year, and your car detailed right in your driveway.",
   },
 ]
 
@@ -28,19 +28,19 @@ export function Maintenance() {
         <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div>
             <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
-              04 — We actually show up
+              04 · Preventive maintenance
             </p>
             <h2
               id="maintenance-heading"
               className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl"
             >
-              Preventive care, delivered by people who live here.
+              Preventive care from a local crew.
             </h2>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-parchment/78">
-              Legacy warranties reimburse a breakdown. Brohirium puts a local
-              crew on a calendar: filters, touch-ups, seasonal checks, and —
-              if you want it — the car. The fleet is electric. The routes are
-              the Wasatch Front, not a national dispatch board.
+              Most warranties only show up after something breaks. Brohirium
+              keeps a local crew on your calendar for filters, touch-ups,
+              seasonal HVAC checks, and even car detailing. Our electric vans
+              run dedicated Wasatch Front routes out of our Utah shop.
             </p>
           </div>
           <FleetCard />
@@ -69,7 +69,7 @@ function FleetCard() {
             Electric truck & van fleet
           </p>
           <p className="mt-2 font-display text-2xl leading-tight">
-            Charged in Utah. The only idle is the conversation.
+            All-electric vans running local Wasatch Front routes.
           </p>
         </div>
       </div>
@@ -80,7 +80,7 @@ function FleetCard() {
           <dd className="mt-1 font-display text-xl text-gold">5 min</dd>
         </div>
         <div className="rounded-2xl bg-forest-deep px-2 py-3">
-          <dt className="text-[11px] tracking-wide text-parchment/60 uppercase">No truck</dt>
+          <dt className="text-[11px] tracking-wide text-parchment/60 uppercase">No visit</dt>
           <dd className="mt-1 font-display text-xl text-gold">~30%</dd>
         </div>
         <div className="rounded-2xl bg-forest-deep px-2 py-3">
